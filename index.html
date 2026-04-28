@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia das Mães - Promoção Especial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #c8516a;
+    --rose-light: #e8849a;
+    --rose-dark: #8b2a3e;
+    --gold: #c9973a;
+    --gold-light: #f0c870;
+    --cream: #fdf6f0;
+    --dark: #1a0a0f;
+    --blush: #f7dde5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(200,81,106,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* petal decorations */
+  .petal {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.13;
+    animation: floatPetal linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .petal:nth-child(1)  { width:60px;height:60px;background:var(--rose);top:5%;left:8%;animation-duration:9s;animation-delay:0s; }
+  .petal:nth-child(2)  { width:40px;height:40px;background:var(--gold);top:20%;left:90%;animation-duration:12s;animation-delay:2s; }
+  .petal:nth-child(3)  { width:80px;height:80px;background:var(--rose-light);top:70%;left:4%;animation-duration:15s;animation-delay:1s; }
+  .petal:nth-child(4)  { width:30px;height:30px;background:var(--gold-light);top:85%;left:85%;animation-duration:10s;animation-delay:3s; }
+  .petal:nth-child(5)  { width:50px;height:50px;background:var(--rose);top:45%;left:50%;animation-duration:13s;animation-delay:0.5s; }
+
+  @keyframes floatPetal {
+    0%   { transform: translateY(0) rotate(0deg); opacity:.13; }
+    50%  { opacity:.22; }
+    100% { transform: translateY(-80px) rotate(360deg); opacity:.13; }
+  }
+
+  /* LEFT side – photo */
+  .hero-photo {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: 60px;
+    background: linear-gradient(160deg, #2a0d18 0%, #1a0a0f 60%, #3b1220 100%);
+    overflow: hidden;
+  }
+
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 180px;
+    background: linear-gradient(to top, #1a0a0f, transparent);
+  }
+
+  .hero-photo img {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    filter: contrast(1.05) saturate(1.1);
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  /* glowing ring behind photo */
+  .hero-photo .glow {
+    position: absolute;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,81,106,0.35) 0%, transparent 70%);
+    top: 20%; left: 50%;
+    transform: translateX(-50%);
+    filter: blur(60px);
+    z-index: 0;
+  }
+
+  /* ribbon badge */
+  .badge {
+    position: absolute;
+    top: 36px; right: -14px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--dark);
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 10px 32px 10px 20px;
+    clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%);
+    z-index: 10;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(201,151,58,.5); }
+    50%      { box-shadow: 0 0 20px 8px rgba(201,151,58,.25); }
+  }
+
+  /* RIGHT side – copy */
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 50px 60px 56px;
+    background: var(--cream);
+  }
+
+  .tag-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 18px;
+    animation: fadeUp 1s .2s both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--dark);
+    margin-bottom: 10px;
+    animation: fadeUp 1s .35s both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: #6b3344;
+    margin-bottom: 32px;
+    line-height: 1.5;
+    animation: fadeUp 1s .5s both;
+  }
+
+  /* description box */
+  .desc-box {
+    background: white;
+    border-left: 4px solid var(--rose);
+    border-radius: 0 12px 12px 0;
+    padding: 22px 24px;
+    margin-bottom: 32px;
+    animation: fadeUp 1s .65s both;
+    box-shadow: 0 4px 24px rgba(200,81,106,.08);
+  }
+
+  .desc-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--rose-dark);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .desc-box p {
+    font-size: .88rem;
+    line-height: 1.75;
+    color: #4a2530;
+  }
+
+  /* price */
+  .price-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    animation: fadeUp 1s .8s both;
+  }
+
+  .price-old {
+    font-size: .95rem;
+    color: #b08090;
+    text-decoration: line-through;
+    font-weight: 500;
+  }
+
+  .price-new {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--rose);
+    line-height: 1;
+  }
+
+  .price-new sup { font-size: 1.4rem; vertical-align: super; }
+
+  .price-label {
+    font-size: .78rem;
+    color: #7a3e50;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: var(--blush);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* CTA button */
+  .btn-whats {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: .04em;
+    text-decoration: none;
+    padding: 18px 36px;
+    border-radius: 50px;
+    animation: fadeUp 1s .95s both;
+    transition: transform .25s, box-shadow .25s;
+    box-shadow: 0 8px 32px rgba(37,211,102,.35);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-whats::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  .btn-whats:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 40px rgba(37,211,102,.45); }
+  .btn-whats:hover::before { opacity: .08; }
+
+  .btn-whats svg { width: 26px; height: 26px; flex-shrink: 0; }
+
+  .urgency {
+    margin-top: 14px;
+    font-size: .8rem;
+    color: var(--rose-dark);
+    font-weight: 600;
+    letter-spacing: .06em;
+    animation: fadeUp 1s 1.1s both;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .urgency::before { content: '⏳'; }
+
+  /* ── FEATURES ── */
+  .features {
+    background: linear-gradient(135deg, #2a0d18 0%, #1a0a0f 100%);
+    padding: 70px 40px;
+    text-align: center;
+  }
+
+  .features h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .features h2 em { color: var(--gold-light); font-style: italic; }
+
+  .features-sub {
+    color: #c8a0aa;
+    font-size: .9rem;
+    margin-bottom: 50px;
+    letter-spacing: .08em;
+  }
+
+  .features-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .feat-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(200,81,106,.2);
+    border-radius: 16px;
+    padding: 30px 26px;
+    width: 200px;
+    transition: transform .3s, border-color .3s;
+  }
+
+  .feat-card:hover { transform: translateY(-6px); border-color: var(--rose-light); }
+
+  .feat-icon { font-size: 2rem; margin-bottom: 12px; }
+
+  .feat-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: white;
+    margin-bottom: 6px;
+  }
+
+  .feat-card p { font-size: .8rem; color: #c8a0aa; line-height: 1.5; }
+
+  /* ── FOOTER CTA ── */
+  .footer-cta {
+    background: var(--blush);
+    padding: 70px 30px;
+    text-align: center;
+  }
+
+  .footer-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 900;
+    color: var(--rose-dark);
+    margin-bottom: 10px;
+  }
+
+  .footer-cta p {
+    color: #6b3344;
+    font-size: .95rem;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .footer-cta .btn-whats { font-size: 1.1rem; padding: 20px 44px; }
+
+  .roses-divider {
+    text-align: center;
+    font-size: 1.6rem;
+    letter-spacing: .5rem;
+    color: var(--rose-light);
+    margin: 10px 0 30px;
+    opacity: .6;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+
+    .hero-photo {
+      height: 60vw;
+      max-height: 380px;
+      padding-top: 0;
+      align-items: center;
+    }
+
+    .hero-photo img { max-width: 100%; height: 100%; }
+
+    .hero-copy { padding: 40px 24px; }
+
+    .hero-title { font-size: 2.2rem; }
+
+    .price-new { font-size: 2.4rem; }
+
+    .badge { top: 14px; right: -10px; font-size: .7rem; }
+
+    .features { padding: 50px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- floating petals -->
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+
+<section class="hero">
+
+  <!-- PHOTO -->
+  <div class="hero-photo">
+    <div class="glow"></div>
+    <div class="badge">✦ Dia das Mães ✦</div>
+    <img src="/mnt/user-data/uploads/251572.jpg" alt="Resultado Tratamento Capilar">
+  </div>
+
+  <!-- COPY -->
+  <div class="hero-copy">
+
+    <p class="tag-line">✦ Promoção Exclusiva · Dia das Mães 2026 ✦</p>
+
+    <h1 class="hero-title">
+      Cabelos que<br>
+      <em>encantam</em> &amp;<br>
+      transformam
+    </h1>
+
+    <p class="hero-subtitle">
+      Porque toda mãe merece se sentir<br>poderosa, linda e deslumbrante.
+    </p>
+
+    <!-- DESCRIPTION -->
+    <div class="desc-box">
+      <h3>🌹 O que você vê nessa foto:</h3>
+      <p>
+        Uma mulher exuberante com cabelos longos e volumosos num tom cobre-ruivo vibrante, repletos de brilho e movimento — fios impecavelmente tratados, com textura sedosa e ondas naturais que caem com leveza sobre os ombros. O look transmite sofisticação, sensualidade e poder. A pele radiante, o olhar marcante e o corte perfeitamente definido completam um visual que toda mulher deseja ter. Esse resultado é fruto de um tratamento capilar completo: hidratação profunda, nutrição intensa e finalização impecável — cabelo que fala por si só, antes mesmo de a gente abrir a boca.
+      </p>
+    </div>
+
+    <!-- PRICE -->
+    <div class="price-row">
+      <div>
+        <div class="price-old">De R$ 280</div>
+        <div class="price-new"><sup>R$</sup>190</div>
+      </div>
+      <span class="price-label">Tratamento<br>Completo</span>
+    </div>
+
+    <!-- CTA -->
+    <a class="btn-whats"
+       href="https://wa.me/5566999657388?text=Ol%C3%A1!%20Vi%20a%20promo%C3%A7%C3%A3o%20do%20Dia%20das%20M%C3%A3es%20e%20quero%20agendar%20meu%20hor%C3%A1rio!%20%F0%9F%8C%B8"
+       target="_blank">
+      <!-- WhatsApp icon -->
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.528 5.859L.057 23.6a.5.5 0 0 0 .613.612l5.857-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.888 9.888 0 0 1-5.047-1.38l-.361-.214-3.735.945.99-3.622-.236-.375A9.865 9.865 0 0 1 2.1 12C2.1 6.534 6.534 2.1 12 2.1c5.466 0 9.9 4.434 9.9 9.9 0 5.466-4.434 9.9-9.9 9.9z"/>
+      </svg>
+      Agendar agora pelo WhatsApp
+    </a>
+
+    <p class="urgency">Promoção por tempo limitado — garante logo sua vaga!</p>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <h2>Tratamento <em>Completo</em> Inclui</h2>
+  <p class="features-sub">Tudo que seus cabelos precisam em uma única visita</p>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">💧</div>
+      <h4>Hidratação Profunda</h4>
+      <p>Fios nutridos e sedosos do comprimento às pontas</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">✨</div>
+      <h4>Brilho Intenso</h4>
+      <p>Cabelo com vida, leve e radiante como nunca antes</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💆‍♀️</div>
+      <h4>Nutrição &amp; Reconstrução</h4>
+      <p>Restaura a fibra capilar danificada e quebrada</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌹</div>
+      <h4>Finalização Premium</h4>
+      <p>Saí do salão com look de arrasar no Dia das Mães</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="roses-divider">🌸 🌸 🌸</div>
+  <h2>Não perca essa chance,<br>mãe merece o melhor!</h2>
+  <p>
+    Vagas limitadas · Promoção válida somente no Dia das Mães<br>
+    <strong>Tratamento Completo por apenas R$ 190</strong>
+  </p>
+  <a class="btn-whats"
+     href="https://wa.me/5566999657388?text=Ol%C3%A1!%20Vi%20a%20promo%C3%A7%C3%A3o%20do%20Dia%20das%20M%C3%A3es%20e%20quero%20agendar%20meu%20hor%C3%A1rio!%20%F0%9F%8C%B8"
+     target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor" style="width:26px;height:26px">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.528 5.859L.057 23.6a.5.5 0 0 0 .613.612l5.857-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.888 9.888 0 0 1-5.047-1.38l-.361-.214-3.735.945.99-3.622-.236-.375A9.865 9.865 0 0 1 2.1 12C2.1 6.534 6.534 2.1 12 2.1c5.466 0 9.9 4.434 9.9 9.9 0 5.466-4.434 9.9-9.9 9.9z"/>
+    </svg>
+    Quero agendar agora! 🌸
+  </a>
+  <p style="margin-top:18px;font-size:.78rem;color:#9b5060;">📲 (66) 99965-7388 · Clique e fale direto no WhatsApp</p>
+</section>
+
+</body>
+</html>
